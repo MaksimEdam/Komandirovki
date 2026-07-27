@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#124f43" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Командировки</title>
+  <style>
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18302b;
+  background: #edf3f1;
+  font-synthesis: none;
+  --bg: #edf3f1;
+  --surface: #ffffff;
+  --surface-soft: #f6f9f8;
+  --text: #18302b;
+  --muted: #667b75;
+  --line: #dbe7e3;
+  --brand: #124f43;
+  --brand-2: #176d5c;
+  --brand-soft: #e4f1ed;
+  --accent: #d59a32;
+  --accent-soft: #fff4dc;
+  --danger: #b84040;
+  --danger-soft: #fff0f0;
+  --success: #19704f;
+  --success-soft: #eaf7f0;
+  --shadow: 0 12px 35px rgba(24, 64, 55, .08);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--bg); }
+body { min-height: 100%; margin: 0; background:
+  radial-gradient(circle at 10% 0%, rgba(255,255,255,.95) 0, rgba(255,255,255,0) 35%),
+  var(--bg); }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: #fff;
+  background: rgba(18, 79, 67, .96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(15, 64, 54, .16);
+  padding-top: env(safe-area-inset-top);
+}
+.header-inner {
+  max-width: 820px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.brand-copy { min-width: 0; flex: 1; }
+.brand-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.destination-input {
+  width: min(270px, 42vw);
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 11px;
+  color: #fff !important;
+  background: rgba(255,255,255,.12);
+  font-size: 15px;
+  font-weight: 750;
+  -webkit-text-fill-color: #fff !important;
+}
+.destination-input::placeholder { color: rgba(255,255,255,.65); opacity: 1; }
+.destination-input:focus { border-color: rgba(255,255,255,.75); background: rgba(255,255,255,.18); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #143f36;
+  background: linear-gradient(145deg, #f7dc9d, #d9a243);
+  box-shadow: inset 0 1px rgba(255,255,255,.55), 0 5px 14px rgba(0,0,0,.16);
+}
+h1 { margin: 0; font-size: clamp(21px, 4vw, 27px); line-height: 1.05; letter-spacing: -.025em; }
+.app-header p { margin: 5px 0 0; font-size: 13px; color: rgba(255,255,255,.72); }
+.header-button {
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  padding: 10px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  background: rgba(255,255,255,.1);
+  font-weight: 800;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.header-button:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+.header-button span:first-child { font-size: 20px; line-height: .8; }
+
+main { max-width: 820px; margin: 0 auto; padding: 18px 14px calc(46px + env(safe-area-inset-bottom)); }
+.intro-card, .card {
+  background: var(--surface);
+  border: 1px solid rgba(210, 226, 221, .85);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.intro-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 132px;
+  margin-bottom: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #155a4d 0%, #0f473d 100%);
+  border-color: rgba(255,255,255,.1);
+}
+.intro-card::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  right: -90px;
+  bottom: -130px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+}
+.intro-card h2 { margin: 4px 0 6px; font-size: clamp(21px, 4vw, 28px); color: #fff; }
+.intro-card p { max-width: 550px; margin: 0; color: rgba(255,255,255,.74); font-size: 14px; line-height: 1.5; }
+.intro-card .eyebrow { color: #efc979; }
+.intro-badge {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  color: #164a40;
+  background: #f3d58f;
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.card { margin-bottom: 16px; padding: 20px; }
+.section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.section-heading h2 { margin: 3px 0 0; font-size: 20px; line-height: 1.2; letter-spacing: -.015em; }
+.compact-heading { margin-bottom: 8px; }
+.section-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 16px;
+}
+.plan-icon { color: #0f5e4d; background: #dff2eb; }
+.actual-icon { color: #8a5a0c; background: #fff0cd; }
+.result-icon { color: #405f91; background: #e8eefb; }
+.history-icon { color: #5d6072; background: #eff0f5; }
+.eyebrow { display: block; color: var(--brand-2); font-size: 11px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+
+.form-block + .form-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { margin: 0 0 11px; color: var(--muted); font-size: 13px; font-weight: 800; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+label { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: #526863; font-size: 13px; font-weight: 700; }
+label > span:first-child { line-height: 1.25; }
+input, textarea {
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid #ceddd8;
+  border-radius: 13px;
+  padding: 12px 13px;
+  color: var(--text);
+  background: #fbfdfc;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input:hover, textarea:hover { border-color: #adc7bf; }
+input:focus, textarea:focus { border-color: var(--brand-2); background: #fff; box-shadow: 0 0 0 4px rgba(23, 109, 92, .11); }
+textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+.input-with-unit { position: relative; display: block; }
+.input-with-unit input { padding-right: 92px; }
+.input-with-unit small {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #7a8e88;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.stats > div {
+  min-width: 0;
+  min-height: 86px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #e0ebe7;
+  border-radius: 15px;
+  background: var(--surface-soft);
+}
+.stats span, .total span, .result-box span, .spent-row span { color: var(--muted); font-size: 12px; line-height: 1.25; }
+.stats strong { margin-top: 7px; font-size: clamp(16px, 2.8vw, 19px); line-height: 1.2; overflow-wrap: anywhere; }
+.total {
+  margin-top: 12px;
+  padding: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #cde4dd;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #eef8f5, #e3f2ed);
+}
+.total div { min-width: 0; }
+.total span { display: block; color: #46675f; font-weight: 800; }
+.total small { display: block; margin-top: 4px; color: #789087; font-size: 11px; }
+.total strong { flex-shrink: 0; color: var(--brand); font-size: clamp(21px, 4vw, 27px); letter-spacing: -.03em; }
+
+.result-card { border-color: #cfded9; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.result-box { min-height: 128px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 18px; }
+.result-box span { font-weight: 800; }
+.result-box strong { margin-top: 14px; font-size: clamp(23px, 5vw, 31px); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.success-box { background: var(--success-soft); border: 1px solid #cde9d9; }
+.success-box strong { color: var(--success); }
+.warning-box { background: var(--accent-soft); border: 1px solid #f1dba7; }
+.warning-box strong { color: #9a6412; }
+.spent-row { margin: 12px 0 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 15px; border-radius: 14px; background: #f5f7f7; }
+.spent-row strong { font-size: 18px; }
+.note-label { padding-top: 17px; border-top: 1px solid var(--line); }
+
+.actions { position: sticky; bottom: 0; z-index: 5; margin: 0 -4px 16px; padding: 9px 4px calc(9px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; background: linear-gradient(to top, var(--bg) 72%, rgba(237,243,241,0)); }
+.actions button, .trip-buttons button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .18s ease;
+}
+.actions button:active, .trip-buttons button:active, .header-button:active { transform: scale(.98); }
+.primary-action { color: #fff; background: linear-gradient(135deg, var(--brand-2), var(--brand)); box-shadow: 0 8px 18px rgba(18,79,67,.2); }
+.primary-action:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.secondary-action { color: #24453e; background: #e3ece9; }
+.secondary-action:hover { background: #d7e6e1; }
+.danger { color: var(--danger); background: var(--danger-soft); }
+.danger:hover { background: #ffe3e3; }
+
+.history-empty { padding: 30px 12px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--muted); }
+.history-empty .empty-icon { width: 48px; height: 48px; margin-bottom: 10px; display: grid; place-items: center; border-radius: 16px; color: #71847e; background: #edf2f0; font-size: 25px; }
+.history-empty strong { color: #4f655f; font-size: 15px; }
+.history-empty span { margin-top: 4px; font-size: 12px; }
+.trip-item { padding: 15px 0; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
+.trip-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.trip-main { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.trip-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+.trip-dates, .trip-money { color: var(--muted); font-size: 12px; }
+.trip-money { color: var(--brand-2); font-weight: 800; }
+.trip-buttons { display: flex; gap: 7px; flex-shrink: 0; }
+.trip-buttons button { min-height: 38px; padding: 8px 11px; font-size: 12px; }
+
+@media (max-width: 680px) {
+  main { padding-inline: 10px; }
+  .card { padding: 17px 14px; border-radius: 19px; }
+  .intro-card { padding: 19px 16px; border-radius: 19px; }
+  .intro-badge { width: 50px; height: 50px; flex-basis: 50px; border-radius: 16px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats > div { min-height: 78px; }
+}
+
+@media (max-width: 520px) {
+  .header-inner { min-height: 70px; padding-inline: 12px; }
+  .brand-icon { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; }
+  .header-button { padding: 9px 11px; }
+  .header-button span:last-child { display: none; }
+  .grid2, .result-grid { grid-template-columns: 1fr; }
+  .total { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .total strong { align-self: flex-end; }
+  .result-box { min-height: 104px; }
+  .spent-row { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .spent-row strong { align-self: flex-end; }
+  .trip-item { align-items: flex-start; flex-direction: column; }
+  .trip-buttons { width: 100%; }
+  .trip-buttons button { flex: 1; }
+}
+
+@media (max-width: 360px) {
+  .stats { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: 1fr; }
+  .intro-badge { display: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101a18;
+    --surface: #182421;
+    --surface-soft: #1d2b27;
+    --text: #e8f0ed;
+    --muted: #9eb0aa;
+    --line: #2b3d38;
+    --brand-soft: #173d35;
+    --success-soft: #17352a;
+    --accent-soft: #382d19;
+    --danger-soft: #382020;
+    --shadow: 0 12px 35px rgba(0,0,0,.18);
+  }
+  body { background: var(--bg); }
+  .intro-card, .card { border-color: #2a3b36; }
+  input, textarea { color: var(--text); background: #13201d; border-color: #354943; }
+  input:focus, textarea:focus { background: #15231f; }
+  .stats > div { border-color: #2e413b; }
+  .total { background: #17342d; border-color: #285447; }
+  .total span { color: #a8c1ba; }
+  .total small { color: #809b94; }
+  .total strong { color: #73c8b2; }
+  .success-box { border-color: #28523f; }
+  .success-box strong { color: #79cda8; }
+  .warning-box { border-color: #58451f; }
+  .warning-box strong { color: #efc36f; }
+  .spent-row { background: #1c2926; }
+  .secondary-action { color: #d9e7e2; background: #263732; }
+  .secondary-action:hover { background: #30443e; }
+  .danger { color: #f2a2a2; }
+  .history-empty .empty-icon { background: #22312d; }
+  .actions { background: linear-gradient(to top, var(--bg) 72%, rgba(16,26,24,0)); }
+}
+
+#remaining.is-negative { color: var(--danger) !important; }
+#remaining.is-positive { color: var(--success) !important; }
+#accountingHint { font-weight: 700; }
+
+  
+
+/* Повышенная контрастность денежных значений */
+input[type="number"] {
+  color: #ffffff !important;
+  background: #23443c !important;
+  border-color: #3f675e !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+input[type="number"]:focus {
+  color: #ffffff !important;
+  background: #183a32 !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.input-with-unit small {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.stats strong,
+.total strong,
+.result-box strong,
+.spent-row strong,
+.trip-money,
+#hotelPlanned,
+#dailyPlanned,
+#cardTotal,
+#actualCardTotal,
+#documentHotelSummary,
+#actualHotelTotal,
+#servicesTotal,
+#accommodationNetProfit,
+#remaining,
+#additionalPayment,
+#actualSpent,
+#remaining.is-negative {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28);
+}
+.stats > div,
+.result-box,
+.spent-row {
+  background: #23443c !important;
+  border-color: #3f675e !important;
+}
+.stats span,
+.result-box span,
+.spent-row span {
+  color: rgba(255,255,255,.82) !important;
+}
+.total {
+  background: #183a32 !important;
+  border-color: #3f675e !important;
+}
+.total span,
+.total small {
+  color: rgba(255,255,255,.84) !important;
+}
+
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+input[readonly] {
+  color: #ffffff !important;
+  background: #173a32 !important;
+  border-color: #4d786d !important;
+  font-weight: 900;
+  cursor: default;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.travel-block { border-top: 1px solid var(--line); padding-top: 18px; }
+#travelTotal { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+@media (max-width: 680px) { .grid3 { grid-template-columns: 1fr; } .header-inner { align-items: flex-start; } .brand-title-row { align-items: flex-start; } .destination-input { width: min(100%, 220px); } .header-button { flex: 0 0 auto; } }
+
+.actual-extra-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
+
+.single-result { grid-template-columns: 1fr; }
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">₴</div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>Командировки</h1>
+            <input id="destination" class="destination-input" type="text" placeholder="Куда едете?" aria-label="Место командировки">
+          </div>
+          <p>Дни, расходы и остаток</p>
+        </div>
+      </div>
+      <button id="newTrip" class="header-button" type="button" aria-label="Создать новую командировку">
+        <span aria-hidden="true">＋</span>
+        <span>Новая</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-card" aria-label="Описание приложения">
+      <div>
+        <span class="eyebrow">Финансовый учёт</span>
+        <h2>Заполните даты и суммы</h2>
+        <p>Все итоги пересчитываются автоматически и сохраняются только на этом устройстве.</p>
+      </div>
+      <div class="intro-badge" aria-hidden="true">✓</div>
+    </section>
+
+    <section class="card plan-card">
+      <div class="section-heading">
+        <div class="section-icon plan-icon" aria-hidden="true">1</div>
+        <div>
+          <span class="eyebrow">План</span>
+          <h2>Командировка и аванс</h2>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <h3>Период</h3>
+        <div class="grid2">
+          <label><span>Дата начала</span><input id="planStart" type="date"></label>
+          <label><span>Дата окончания</span><input id="planEnd" type="date"></label>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <h3>Нормы оплаты</h3>
+        <div class="grid2">
+          <label><span>Суточные</span><span class="input-with-unit"><input id="dailyRate" type="number" step="1" value="500"><small>грн/день</small></span></label>
+          <label><span>Проживание</span><span class="input-with-unit"><input id="hotelPlanRate" type="number" step="1" value="1200"><small>грн/ночь</small></span></label>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Плановые итоги">
+        <div><span>Ночей</span><strong id="planNights">0</strong></div>
+        <div><span>Дней</span><strong id="planDays">0</strong></div>
+        <div><span>На отель</span><strong id="hotelPlanned">0 грн</strong></div>
+        <div><span>Суточные</span><strong id="dailyPlanned">0 грн</strong></div>
+      </div>
+
+      <div class="total">
+        <div>
+          <span>Всего выдано на карту</span>
+          <small>Проживание + суточные</small>
+        </div>
+        <strong id="cardTotal">0 грн</strong>
+      </div>
+    </section>
+
+    <section class="card actual-card">
+      <div class="section-heading">
+        <div class="section-icon actual-icon" aria-hidden="true">2</div>
+        <div>
+          <span class="eyebrow">Факт</span>
+          <h2>Факт командировки</h2>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <h3>Период</h3>
+        <div class="grid2">
+          <label><span>Дата начала</span><input id="actualStart" type="date"></label>
+          <label><span>Дата окончания</span><input id="actualEnd" type="date"></label>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <h3>Нормы оплаты</h3>
+        <div class="grid2">
+          <label><span>Фактическое проживание</span><span class="input-with-unit"><input id="documentRate" type="number" step="1" value="455"><small>грн/ночь</small></span></label>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Фактические итоги командировки">
+        <div><span>Ночей</span><strong id="actualNights">0</strong></div>
+        <div><span>Дней</span><strong id="actualDays">0</strong></div>
+        <div><span>На отель</span><strong id="actualDocumentHotelTotal">0 грн</strong></div>
+        <div><span>Суточные</span><strong id="actualDailyTotal">0 грн</strong></div>
+      </div>
+
+      <div class="total">
+        <div>
+          <span>Всего по факту командировки</span>
+          <small>Фактическое проживание + суточные</small>
+        </div>
+        <strong id="actualCardTotal">0 грн</strong>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <div class="section-heading">
+        <div class="section-icon result-icon" aria-hidden="true">3</div>
+        <div>
+          <span class="eyebrow">Расчёт</span>
+          <h2>Проезд и остаток</h2>
+        </div>
+      </div>
+
+      <div class="form-block travel-block">
+        <h3>Проезд</h3>
+        <div class="grid3">
+          <label><span>Проезд туда</span><span class="input-with-unit"><input id="travelThere" type="number" step="1" value="0"><small>грн</small></span></label>
+          <label><span>Проезд там</span><span class="input-with-unit"><input id="travelLocal" type="number" step="1" value="0"><small>грн</small></span></label>
+          <label><span>Проезд обратно</span><span class="input-with-unit"><input id="travelBack" type="number" step="1" value="0"><small>грн</small></span></label>
+        </div>
+      </div>
+
+      <div class="spent-row">
+        <span>Проезд всего</span>
+        <strong id="travelTotal">0 грн</strong>
+      </div>
+
+      <div class="stats actual-extra-stats" aria-label="Сравнение выданной суммы и фактических затрат">
+        <div><span>Всего выдано на карту</span><strong id="issuedSummary">0 грн</strong></div>
+        <div><span>Факт командировки</span><strong id="factTripSummary">0 грн</strong></div>
+        <div><span>Проезд</span><strong id="travelSummary">0 грн</strong></div>
+      </div>
+
+      <div class="result-grid single-result">
+        <div class="result-box success-box">
+          <span>Расчёт с бухгалтерией</span>
+          <strong id="remaining">0 грн</strong>
+          <small id="accountingHint">0 грн — расчёт закрыт</small>
+        </div>
+      </div>
+
+      <label class="note-label"><span>Название или заметка</span><textarea id="note" rows="3" placeholder="Например: Юльевка, апрель 2025"></textarea></label>
+    </section>
+
+    <section class="actions" aria-label="Действия">
+      <button id="recalcBtn" class="secondary-action" type="button"><span aria-hidden="true">↻</span>Пересчитать</button>
+      <button id="saveBtn" class="primary-action" type="button"><span aria-hidden="true">✓</span>Сохранить</button>
+      <button id="exportBtn" class="secondary-action" type="button"><span aria-hidden="true">⇩</span>Экспорт CSV</button>
+    </section>
+
+    <section class="card history-card">
+      <div class="section-heading compact-heading">
+        <div class="section-icon history-icon" aria-hidden="true">☷</div>
+        <div>
+          <span class="eyebrow">Архив</span>
+          <h2>Сохранённые командировки</h2>
+        </div>
+      </div>
+      <div id="history" class="history-empty">
+        <div class="empty-icon" aria-hidden="true">⌁</div>
+        <strong>Пока нет записей</strong>
+        <span>Сохранённые командировки появятся здесь</span>
+      </div>
+    </section>
+  </main>
+
+  <template id="tripItemTemplate">
+    <article class="trip-item">
+      <div class="trip-main">
+        <strong class="trip-title"></strong>
+        <span class="trip-dates"></span>
+        <span class="trip-money"></span>
+      </div>
+      <div class="trip-buttons">
+        <button class="load secondary-action" type="button">Открыть</button>
+        <button class="delete danger" type="button">Удалить</button>
+      </div>
+    </article>
+  </template>
+
+  <script>
+'use strict';
+
+const FIELD_IDS = [
+  'destination','planStart','planEnd','dailyRate','hotelPlanRate',
+  'actualStart','actualEnd','documentRate',
+  'travelThere','travelLocal','travelBack','note'
+];
+
+const $ = (id) => document.getElementById(id);
+let currentId = null;
+const FACT_SYNC_MAP = { planStart: 'actualStart', planEnd: 'actualEnd', hotelPlanRate: 'documentRate' };
+const factFieldEdited = { actualStart: false, actualEnd: false, documentRate: false };
+let isProgrammaticFactSync = false;
+
+
+function syncFactField(sourceId, force = false) {
+  const targetId = FACT_SYNC_MAP[sourceId];
+  const source = $(sourceId);
+  const target = $(targetId);
+  if (!source || !target) return;
+  if (!force && factFieldEdited[targetId]) return;
+  isProgrammaticFactSync = true;
+  target.value = source.value;
+  isProgrammaticFactSync = false;
+}
+
+function syncFactFromPlan(force = false) {
+  Object.keys(FACT_SYNC_MAP).forEach((sourceId) => syncFactField(sourceId, force));
+}
+
+function resetFactEditState() {
+  Object.keys(factFieldEdited).forEach((id) => { factFieldEdited[id] = false; });
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  const parts = value.split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+}
+
+function dateDiff(start, end) {
+  const startMs = parseDate(start);
+  const endMs = parseDate(end);
+  if (startMs === null || endMs === null || endMs < startMs) {
+    return { nights: 0, days: 0 };
+  }
+  const nights = Math.floor((endMs - startMs) / 86400000);
+  return { nights, days: nights + 1 };
+}
+
+function num(id) {
+  const element = $(id);
+  if (!element) return 0;
+  const normalized = String(element.value || '').replace(',', '.');
+  const value = Number.parseFloat(normalized);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function money(value) {
+  const safeValue = Number.isFinite(value) ? value : 0;
+  try {
+    return new Intl.NumberFormat('ru-RU', {
+      style: 'currency', currency: 'UAH', minimumFractionDigits: 0, maximumFractionDigits: 0
+    }).format(safeValue);
+  } catch (_) {
+    return `${Math.round(safeValue)} грн`;
+  }
+}
+
+function signedMoney(value) {
+  const rounded = whole(value);
+  if (rounded > 0) return `+${money(rounded)}`;
+  if (rounded < 0) return `−${money(Math.abs(rounded))}`;
+  return money(0);
+}
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value;
+}
+
+function whole(value) {
+  return Math.round(Number.isFinite(value) ? value : 0);
+}
+
+function calculate() {
+  const plan = dateDiff($('planStart') ? $('planStart').value : '', $('planEnd') ? $('planEnd').value : '');
+  const actual = dateDiff($('actualStart') ? $('actualStart').value : '', $('actualEnd') ? $('actualEnd').value : '');
+
+  const hotelPlanned = whole(plan.nights * num('hotelPlanRate'));
+  const dailyPlanned = whole(plan.days * num('dailyRate'));
+  const cardTotal = whole(hotelPlanned + dailyPlanned);
+
+  const actualDocumentHotelTotal = whole(actual.nights * num('documentRate'));
+  const actualDailyTotal = whole(actual.days * num('dailyRate'));
+  const actualCardTotal = whole(actualDocumentHotelTotal + actualDailyTotal);
+  const travelTotal = whole(num('travelThere') + num('travelLocal') + num('travelBack'));
+  const remaining = whole(actualCardTotal + travelTotal - cardTotal);
+
+  setText('planNights', plan.nights);
+  setText('planDays', plan.days);
+  setText('hotelPlanned', money(hotelPlanned));
+  setText('dailyPlanned', money(dailyPlanned));
+  setText('cardTotal', money(cardTotal));
+  setText('actualNights', actual.nights);
+  setText('actualDays', actual.days);
+  setText('actualDocumentHotelTotal', money(actualDocumentHotelTotal));
+  setText('actualDailyTotal', money(actualDailyTotal));
+  setText('actualCardTotal', money(actualCardTotal));
+  setText('travelTotal', money(travelTotal));
+  setText('issuedSummary', money(cardTotal));
+  setText('factTripSummary', money(actualCardTotal));
+  setText('travelSummary', money(travelTotal));
+  setText('remaining', signedMoney(remaining));
+
+  const accountingHint = $('accountingHint');
+  if (accountingHint) {
+    if (remaining > 0) accountingHint.textContent = `Получить в бухгалтерии: ${money(remaining)}`;
+    else if (remaining < 0) accountingHint.textContent = `Вернуть в бухгалтерию: ${money(Math.abs(remaining))}`;
+    else accountingHint.textContent = 'Расчёт закрыт — доплата или возврат не нужны';
+  }
+
+  const remainingElement = $('remaining');
+  if (remainingElement) {
+    remainingElement.classList.toggle('is-negative', remaining < 0);
+    remainingElement.classList.toggle('is-positive', remaining > 0);
+  }
+
+  return {
+    plan, actual, hotelPlanned, dailyPlanned, cardTotal,
+    actualDocumentHotelTotal, actualDailyTotal, actualCardTotal, travelTotal, remaining
+  };
+}
+
+function createId() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+    return window.crypto.randomUUID();
+  }
+  return `trip-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function getFormData() {
+  const data = {};
+  FIELD_IDS.forEach((id) => { data[id] = ($(id) && $(id).value) ? $(id).value : ''; });
+  return {
+    ...data,
+    id: currentId || createId(),
+    savedAt: new Date().toISOString(),
+    calc: calculate()
+  };
+}
+
+function setFormData(data) {
+  FIELD_IDS.forEach((id) => {
+    const element = $(id);
+    if (element) element.value = data[id] ?? '';
+  });
+  currentId = data.id || null;
+  Object.keys(factFieldEdited).forEach((id) => { factFieldEdited[id] = true; });
+  calculate();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getTrips() {
+  try {
+    return JSON.parse(localStorage.getItem('tripMoneyTrips') || '[]');
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveTrips(items) {
+  localStorage.setItem('tripMoneyTrips', JSON.stringify(items));
+  renderHistory();
+}
+
+function saveCurrent() {
+  const item = getFormData();
+  if (!item.planStart || !item.planEnd) {
+    alert('Укажите плановые даты командировки.');
+    return;
+  }
+  const items = getTrips();
+  const index = items.findIndex((trip) => trip.id === item.id);
+  if (index >= 0) items[index] = item;
+  else items.unshift(item);
+  currentId = item.id;
+  saveTrips(items);
+  const place = String(item.destination || '').trim();
+  alert(place ? `Командировка — ${place} сохранена на этом устройстве.` : 'Командировка сохранена на этом устройстве.');
+}
+
+function renderHistory() {
+  const box = $('history');
+  if (!box) return;
+  const items = getTrips();
+  box.innerHTML = '';
+
+  if (!items.length) {
+    box.className = 'history-empty';
+    box.innerHTML = '<div class="empty-icon" aria-hidden="true">⌁</div><strong>Пока нет записей</strong><span>Сохранённые командировки появятся здесь</span>';
+    return;
+  }
+
+  box.className = '';
+  items.forEach((item) => {
+    const template = $('tripItemTemplate');
+    if (!template) return;
+    const node = template.content.cloneNode(true);
+    const place = String(item.destination || '').trim();
+    node.querySelector('.trip-title').textContent = place ? `Командировка — ${place}` : (item.note || 'Командировка');
+    node.querySelector('.trip-dates').textContent = `${item.planStart || '—'} — ${item.planEnd || '—'}`;
+    node.querySelector('.trip-money').textContent = `Остаток: ${money((item.calc && item.calc.remaining) || 0)}`;
+    node.querySelector('.load').addEventListener('click', () => setFormData(item));
+    node.querySelector('.delete').addEventListener('click', () => {
+      if (confirm('Удалить запись?')) saveTrips(items.filter((trip) => trip.id !== item.id));
+    });
+    box.appendChild(node);
+  });
+}
+
+function exportCSV() {
+  const items = getTrips();
+  if (!items.length) {
+    alert('Сначала сохраните хотя бы одну командировку.');
+    return;
+  }
+  const headers = ['Место командировки','Название/заметка','План с','План по','Ночей план','Дней план','Выдано','Факт с','Факт по','Ночей факт','Дней факт','Фактическое проживание','Суточные факт','Факт командировки','Проезд туда','Проезд там','Проезд обратно','Проезд всего','Расчёт с бухгалтерией (+ получить / − вернуть)'];
+  const rows = items.map((x) => [
+    x.destination,x.note,x.planStart,x.planEnd,x.calc.plan.nights,x.calc.plan.days,x.calc.cardTotal,
+    x.actualStart,x.actualEnd,x.calc.actual.nights,x.calc.actual.days,
+    x.calc.actualDocumentHotelTotal,x.calc.actualDailyTotal,x.calc.actualCardTotal,x.travelThere,x.travelLocal,x.travelBack,(x.calc.travelTotal || 0),x.calc.remaining
+  ]);
+  const escapeCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+  const csv = '\uFEFF' + [headers, ...rows].map((row) => row.map(escapeCell).join(';')).join('\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'командировки.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function resetForm() {
+  FIELD_IDS.forEach((id) => {
+    const element = $(id);
+    if (element) element.value = '';
+  });
+  $('dailyRate').value = 500;
+  $('hotelPlanRate').value = 1200;
+  $('documentRate').value = 455;
+  $('travelThere').value = 0;
+  $('travelLocal').value = 0;
+  $('travelBack').value = 0;
+  currentId = null;
+  resetFactEditState();
+  syncFactFromPlan(true);
+  calculate();
+}
+
+function initializeApp() {
+  Object.keys(FACT_SYNC_MAP).forEach((sourceId) => {
+    const source = $(sourceId);
+    if (!source) return;
+    const syncAndCalculate = () => {
+      syncFactField(sourceId);
+      calculate();
+    };
+    source.addEventListener('input', syncAndCalculate);
+    source.addEventListener('change', syncAndCalculate);
+    source.addEventListener('blur', syncAndCalculate);
+  });
+
+  Object.keys(factFieldEdited).forEach((targetId) => {
+    const target = $(targetId);
+    if (!target) return;
+    const markEdited = () => {
+      if (!isProgrammaticFactSync) factFieldEdited[targetId] = true;
+      calculate();
+    };
+    target.addEventListener('input', markEdited);
+    target.addEventListener('change', markEdited);
+    target.addEventListener('blur', markEdited);
+  });
+
+  document.querySelectorAll('input, textarea').forEach((element) => {
+    if (Object.prototype.hasOwnProperty.call(FACT_SYNC_MAP, element.id)) return;
+    if (Object.prototype.hasOwnProperty.call(factFieldEdited, element.id)) return;
+    element.addEventListener('input', calculate);
+    element.addEventListener('change', calculate);
+    element.addEventListener('blur', calculate);
+  });
+
+  var saveBtn = $('saveBtn'); if (saveBtn) saveBtn.addEventListener('click', saveCurrent);
+  var exportBtn = $('exportBtn'); if (exportBtn) exportBtn.addEventListener('click', exportCSV);
+  var newTrip = $('newTrip'); if (newTrip) newTrip.addEventListener('click', resetForm);
+  var recalcBtn = $('recalcBtn'); if (recalcBtn) recalcBtn.addEventListener('click', calculate);
+
+  resetFactEditState();
+  syncFactFromPlan(false);
+  renderHistory();
+  calculate();
+
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeApp);
+} else {
+  initializeApp();
+}
+
+  </script>
+</body>
+</html>
